@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #0f0f0e;
+  --color-brand-charcoal: #171715;
+  --color-brand-charcoal-light: #22221f;
+  --color-brand-gold: #c5a880;
+  --color-brand-gold-dark: #9e8460;
+  --color-brand-gold-light: #e3d1b7;
+  --color-brand-cream: #faf9f6;
+  --color-brand-cream-dark: #e8e3d9;
+  --color-brand-gray: #8e8c84;
+  --color-brand-gray-light: #d4d1c9;
+  
+  --font-serif: var(--font-cinzel), serif;
+  --font-sans: var(--font-inter), sans-serif;
+  
+  --animate-fade-in-up: fade-in-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-up: scale-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-down: slide-down 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shimmer: shimmer 1.6s infinite linear;
+  
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-up {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --background: #0f0f0e;
+  --foreground: #faf9f6;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom premium architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c27;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+/* Sophisticated backdrop-blur blur design system */
+.glassmorphism {
+  background: rgba(15, 15, 14, 0.75);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-bottom: 1px solid rgba(197, 168, 128, 0.08);
+}
+
+/* Hairline border elements inspired by Apple/Stripe */
+.hairline-border {
+  border: 1px solid rgba(197, 168, 128, 0.08);
+}
+
+.hairline-border-bottom {
+  border-bottom: 1px solid rgba(197, 168, 128, 0.08);
+}
+
+.hairline-border-top {
+  border-top: 1px solid rgba(197, 168, 128, 0.08);
+}
+
+/* Elegant card design system with structural shadows rather than glowing ones */
+.luxury-card {
+  background: #171715;
+  border: 1px solid rgba(197, 168, 128, 0.06);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  border-color: rgba(197, 168, 128, 0.2);
+  background: #1d1d1a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Architectural typography */
+.text-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+/* Sophisticated understated gradient */
+.text-bronze-gradient {
+  background: linear-gradient(135deg, #f5f2eb 0%, #c5a880 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Clean, crisp input field lines typical of elite fashion/architecture sites */
+.minimalist-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+  border-radius: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.minimalist-input:focus {
+  outline: none;
+  border-bottom-color: #c5a880;
+  padding-left: 4px;
+}
+
+/* ── Skeleton loading shimmer ── */
+@keyframes shimmer {
+  0% { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #171715 25%,
+    #22221f 50%,
+    #171715 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
